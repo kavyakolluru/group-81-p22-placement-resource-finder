@@ -55,3 +55,13 @@ Windows run evidence. Use a different directory if you want to keep both runs.
 - **L1–L3:** `main.py` launches the CLI. `src/placement_resource_finder.py` validates input, routes exact commands and recognized intents, and formats responses.
 - **L5:** `src/memory_manager.py` stores goals, extracted roles/skills and turns in SQLite. Personalized follow-ups read the latest saved goal in the current session. `src/database_setup.py` owns the schema and catalogue queries.
 - **L6:** `src/semantic_retriever.py` normalizes MiniLM embeddings and uses an in-memory exact FAISS inner-product index. For unit-normalized vectors the score is cosine similarity. Results below 0.30 are omitted and at most five are shown.
+
+## Team contributions
+
+| Team member | Contribution |
+| --- | --- |
+| Kolluru Kavya | Semantic retrieval with MiniLM and FAISS, and integration of saved goals into personalized recommendations.|
+| Sreelatha Kandula | SQLite goal storage and recall within the active session.|
+| Peramasani Rajesh | Command-line interface, input validation, and routing for commands, goals, and search requests.|
+| Batchu Gopika Sai Rama Niharika | Acceptance tests and generation of conversation transcripts and test results.|
+
