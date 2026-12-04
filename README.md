@@ -56,10 +56,4 @@ Windows run evidence. Use a different directory if you want to keep both runs.
 - **L5:** `src/memory_manager.py` stores goals, extracted roles/skills and turns in SQLite. Personalized follow-ups read the latest saved goal in the current session. `src/database_setup.py` owns the schema and catalogue queries.
 - **L6:** `src/semantic_retriever.py` normalizes MiniLM embeddings and uses an in-memory exact FAISS inner-product index. For unit-normalized vectors the score is cosine similarity. Results below 0.30 are omitted and at most five are shown.
 
-Intent and role/skill extraction use a limited English rule set. The small synthetic catalogue and empirical cutoff can miss relevant queries or return borderline matches. The application has no web search, job applications, or cross-session personalization. Use synthetic goals for the demo because the local database retains text.
-
-## Group submission
-
-This archive contains the runnable code. To incorporate it into the full Phase I submission, merge the updated source and test files into the original submission folder and regenerate evidence from the integrated project.
-
 For the report's AI-use disclosure, record that ChatGPT suggested and implemented the SQL-clause correction and goal-phrase update, added regression tests, and ran the tests in a Linux environment. Keep the disclosure for earlier assistance and add the group's own review and execution details after completing them.
