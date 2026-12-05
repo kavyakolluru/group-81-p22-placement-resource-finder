@@ -65,3 +65,8 @@ Windows run evidence. Use a different directory if you want to keep both runs.
 | Peramasani Rajesh | Command-line interface, input validation, and routing for commands, goals, and search requests.|
 | Batchu Gopika Sai Rama Niharika | Acceptance tests and generation of conversation transcripts and test results.|
 
+## Limitations
+
+- The local catalogue contains 11 synthetic aptitude and interview resources, so coverage is limited. Some lower-ranked results may be only loosely related to the query.
+- Goal-setting, goal recall, and personalized follow-ups rely on a limited set of English phrases. Unrecognized phrasing may be treated as a general resource search.
+- Each CLI run starts a new session. SQLite retains previous records locally, but the new session cannot recall goals from an earlier session.
