@@ -24,6 +24,8 @@ class PlacementResourceFinder:
         "any tips", "what should i study next", "recommend something for me",
         "recommend resources for me", "what resources do you recommend for me",
         "what resources do you recommend", "show me resources for my goal",
+        "what resources would you recommend", "what resources would you recommend for me",
+        "what resources can you recommend", "what resources can you recommend for me",
     }
     ROLES = {
         "Software Engineer": r"software engineer|swe",

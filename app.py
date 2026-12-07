@@ -119,7 +119,8 @@ st.subheader("💬 Conversation")
 
 for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):
-        st.write(message["content"])
+        content = escape(message["content"])
+        st.html(f'<div style="white-space: pre-wrap; overflow-wrap: anywhere;">{content}</div>')
 
 st.markdown("---")
 st.subheader("Your Message")

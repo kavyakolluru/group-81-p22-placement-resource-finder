@@ -26,6 +26,34 @@ class PlacementFinderRegressionTest(unittest.TestCase):
                     [(goal, "Backend Developer", "SQL")],
                 )
 
+    def test_recommendation_wording_uses_saved_goal(self):
+        self.app.initialize_system()
+        self.app.start_session()
+        goal = "I want to become a backend developer and practice SQL."
+        self.app.process_input(goal)
+
+        for prompt in (
+            "What resources do you recommend for me?",
+            "What resources would you recommend?",
+            "What resources would you recommend for me?",
+            "What resources can you recommend?",
+            "What resources can you recommend for me?",
+        ):
+            with self.subTest(prompt=prompt):
+                response = self.app.process_input(prompt)
+                self.assertIn(f"Using saved goal: {goal}", response)
+                self.assertIn("1. SQL and Database Interview Questions", response)
+
+        direct_search = self.app.process_input("Show me quantitative aptitude practice")
+        self.assertIn("1. Quantitative Aptitude Practice", direct_search)
+        self.assertNotIn("Using saved goal:", direct_search)
+
+        self.app.start_session()
+        self.assertEqual(
+            "Tell me your placement goal or name a role or skill to search for.",
+            self.app.process_input("What resources would you recommend?"),
+        )
+
     def test_role_lookup_returns_matching_catalogue_rows(self):
         self.app._populate_sample_resources()
         matches = self.app.db.search_resources_by_role("Backend Developer")
