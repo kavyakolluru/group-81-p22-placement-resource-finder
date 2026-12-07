@@ -70,6 +70,4 @@ Windows run evidence. Use a different directory if you want to keep both runs.
 
 ## Limitations
 
-- The local catalogue contains 11 synthetic aptitude and interview resources, so coverage is limited. Some lower-ranked results may be only loosely related to the query.
-- Goal-setting, goal recall, and personalized follow-ups rely on a limited set of English phrases. Unrecognized phrasing may be treated as a general resource search.
-- Each CLI run starts a new session. SQLite retains previous records locally, but the new session cannot recall goals from an earlier session.
+- The app searches 11 sample resources, so coverage is limited and some results may be loosely related. Goal and recall commands recognize a limited set of English phrases. Each new session can only recall goals saved within that session.
