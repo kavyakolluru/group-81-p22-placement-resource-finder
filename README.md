@@ -5,8 +5,8 @@
 A Python conversational AI that searches a local placement-preparation catalogue and remembers a student's goals within a session. The catalogue contains 11 synthetic aptitude and interview entries. Responses show the matching titles and catalogue excerpts.
 
 **Available Interfaces:**
-- 🖥️ **Streamlit Web App** (Recommended for Phase I)
-- 🖨️ **Terminal CLI** (Alternative)
+- 🖥️ **Streamlit Web App** 
+- 🖨️ **Terminal CLI** 
 
 ## Run on Windows with Python 3.14.5
 
@@ -33,7 +33,7 @@ The first run ordinarily downloads the public [all-MiniLM-L6-v2 model](https://h
 
 ## Running the Application
 
-### Option A: Streamlit Web Interface (RECOMMENDED)
+### Option A: Streamlit Web Interface
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
