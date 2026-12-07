@@ -2,7 +2,11 @@
 
 **Group 81 · Conversational AI Assignment 1 · Phase I**
 
-A Python terminal chatbot that searches a small local placement-preparation catalogue and remembers a student's goals within a session. The catalogue contains 11 synthetic aptitude and interview entries. Responses show the matching titles and catalogue excerpts.
+A Python conversational AI that searches a local placement-preparation catalogue and remembers a student's goals within a session. The catalogue contains 11 synthetic aptitude and interview entries. Responses show the matching titles and catalogue excerpts.
+
+**Available Interfaces:**
+- 🖥️ **Streamlit Web App** (Recommended for Phase I)
+- 🖨️ **Terminal CLI** (Alternative)
 
 ## Run on Windows with Python 3.14.5
 
@@ -17,7 +21,6 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe main.py
 ```
 
 Check that the version commands report `Python 3.14.5`. If the launcher selects a
@@ -28,6 +31,41 @@ To record the exact versions installed for your run, use
 
 The first run ordinarily downloads the public [all-MiniLM-L6-v2 model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) from Hugging Face. No API key is required for local inference. For a predownloaded model, set `P22_MODEL_PATH` to the directory containing the model files. See [Model setup](docs/MODEL_SETUP.md) for the exact revision and download alternatives. Use a wheel-compatible platform for PyTorch and FAISS.
 
+## Running the Application
+
+### Option A: Streamlit Web Interface (RECOMMENDED)
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+**What opens:**
+- Interactive web UI at `http://localhost:8501`
+- Chat interface with sidebar controls
+- Goal tracking display
+- Ranked results with similarity scores and catalogue excerpts
+- Quick action buttons
+
+**Features:**
+- 🎯 Set goals with intuitive UI
+- 📚 Browse interview and aptitude matches
+- 💬 Multi-turn conversation with history
+- 🔄 Recall My Goals, Browse Resources, and Get Help send their prompts directly
+- 🗑️ Clear Chat clears the on-screen history while keeping the saved goal
+- Type `quit` to end the session. Select **Start New Session** to continue with a fresh chat and goal.
+
+### Option B: Terminal CLI Interface
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
+
+**What happens:**
+- Interactive terminal chatbot
+- Type messages and press Enter
+- System responds in-terminal
+- Type `quit` to exit
+
 Try these turns in the same session:
 
 1. `I want to become a backend developer and practice SQL`
@@ -37,6 +75,15 @@ Try these turns in the same session:
 5. `quit`
 
 The bot should recall the stated goal and recommend the SQL/database guide on the third turn. Each new CLI run starts a fresh session. The SQLite file retains records locally, and the application does not resume old sessions.
+
+## Deploy on Streamlit Community Cloud
+
+Use this GitHub repository with the `main` branch and `app.py` as the entrypoint.
+Choose Python 3.12 in Advanced settings. Community Cloud installs the
+dependencies from `requirements.txt`, and the app downloads the public MiniLM
+model when it first needs it. Use synthetic prompts in the hosted demo. SQLite
+stores goals and chat turns on the running app's filesystem.
+
 
 ## Tests and evidence
 
