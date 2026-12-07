@@ -17,7 +17,7 @@ py -m venv .venv
 
 We ran all seven assignment scenarios on Windows with Python 3.14.5, and all seven passed.
 
-The first run downloads the MiniLM model. If you already have a local copy, set `P22_MODEL_PATH` to the model folder. See [Model setup](docs/MODEL_SETUP.md) for the steps.
+The first run downloads the MiniLM model. 
 
 ## Run the Terminal CLI
 
