@@ -6,28 +6,18 @@ A Python conversational AI that searches a local placement-preparation catalogue
 
 **Streamlit:** [Open the live app](https://group-81-p22-placement-resource-finder-nvydxsagnectxqwqdt9fgb.streamlit.app/)
 
-## Run on Windows with Python 3.14.5
+## Running locally on Windows
 
-The included Windows run passed all seven assignment scenarios on Python 3.14.5.
-Extract this ZIP and open PowerShell in the `ConversationalAI` folder that contains
-`main.py`. Use a fresh folder if you previously created a virtual environment
-with a different Python version.
+Open PowerShell in the folder that contains `main.py` and run:
 
 ```powershell
-py -3.14 --version
-py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe --version
+py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
 ```
 
-Check that the version commands report `Python 3.14.5`. If the launcher selects a
-different patch release, use the full path to your Python 3.14.5 executable to
-create the virtual environment. The requirements file lists minimum versions.
-To record the exact versions installed for your run, use
-`.\.venv\Scripts\python.exe -m pip freeze`.
+We ran all seven assignment scenarios on Windows with Python 3.14.5, and all seven passed.
 
-The first run ordinarily downloads the public [all-MiniLM-L6-v2 model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) from Hugging Face. No API key is required for local inference. For a predownloaded model, set `P22_MODEL_PATH` to the directory containing the model files. See [Model setup](docs/MODEL_SETUP.md) for the exact revision and download alternatives. Use a wheel-compatible platform for PyTorch and FAISS.
+The first run downloads the MiniLM model. If you already have a local copy, set `P22_MODEL_PATH` to the model folder. See [Model setup](docs/MODEL_SETUP.md) for the steps.
 
 ## Run the Terminal CLI
 
